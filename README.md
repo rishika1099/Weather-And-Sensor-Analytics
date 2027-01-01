@@ -10,6 +10,15 @@ Inspect indoor sensor anomalies, repair gaps and compare readings with an Open-M
 
 ![ClimateSense with synthetic sample data](dashboard.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Hourly readings"] --> N1["Check timestamps and spacing"] --> N2["Flag anomalies using median absolute deviation"] --> N3["Interpolate missing or flagged values"] --> N4["Compare indoor and outdoor trends"]
+    N5["Open-Meteo forecast"] --> N4
+    N3 --> N6["Export cleaned readings"]
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
