@@ -1,0 +1,5 @@
+shinylive::export("app", "site", wasm_packages = FALSE, assets_version = "0.11.2")
+file.create("site/.nojekyll")
+index <- readLines("site/index.html", warn = FALSE)
+index <- sub("<title>Shiny App</title>", "<title>ClimateSense | R Shiny</title>", index, fixed = TRUE)
+writeLines(index, "site/index.html")
