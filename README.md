@@ -19,6 +19,22 @@ flowchart TD
     N3 --> N6["Export cleaned readings"]
 ```
 
+## How R and Shiny work in this app
+
+[app.R](app/app.R) defines the Shiny controls and the R calculations. For GitHub Pages, [build.R](build.R) exports the app with Shinylive. The browser loads webR to execute R locally. When an input changes, Shiny reruns the dashboard code and calls `analyze(data(),input)` with the current data and settings.
+
+**Repair a gap in a sensor trace**
+
+1. R calculates the indoor median and the median absolute deviation with `mad()`. It flags missing values and readings beyond the selected threshold.
+2. With repair enabled, `approx()` estimates gaps from neighboring valid readings. At either end it uses the closest valid value.
+3. Shiny displays the cleaned series. A separate JavaScript request fetches optional outdoor forecasts from Open-Meteo.
+
+From [app.R](app/app.R#L120)
+
+```r
+flag <- is.na(d$indoor) | abs(d$indoor-med)>input$limit*spread
+```
+
 ## Explore your data
 
 Start with the built-in example, then choose **Upload CSV** to replace it. Use a UTF-8 file with a header, up to 5,000 rows and 1 MB. Download the filtered report with **Export CSV**. Reset restores the sample.
