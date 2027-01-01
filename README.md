@@ -1,5 +1,9 @@
 # ClimateSense
 
+**Subject**  Programming for Data Science (R and Shiny)
+
+**Concepts**  REST APIs, median absolute deviation, outlier detection and interpolation
+
 Inspect indoor sensor anomalies, repair gaps and compare readings with an Open-Meteo forecast.
 
 **[Launch the interactive dashboard](https://rishika1099.github.io/Weather-And-Sensor-Analytics/)** · [Sample CSV](sample.csv) · [Shiny source](app/app.R)
